@@ -1,0 +1,1 @@
+A collection of tips and handy functions. Feel free to add.
