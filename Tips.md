@@ -4,7 +4,7 @@ A collection of tips and handy functions. Feel free to add.
 
 ## Link to last capture
 
-If you use org-capture it can be handy sometimes to link to the last thing you captured. This function will do that.
+If you use `org-capture` it can be handy sometimes to link to the last thing you captured. This function will do that.
 ```
 (defun sl-related-to-last-capture ()
   (interactive)
