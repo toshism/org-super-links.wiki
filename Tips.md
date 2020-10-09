@@ -35,3 +35,25 @@ I use this similar to the way I use `Link to last capture` only when the "work" 
 `sl-create-new-target` simply adds a hook to `org-capture-after-finalize-hook` that calls `sl-related-to-last-capture` and then calls `org-capture`. `sl-related-to-last-capture` is the same as in `Link to last capture` only it's modified to remove the `org-capture-after-finalize-hook` after it's called. It's a little hacky, but it works well.
 
 The end effect is a newly created heading, through `org-capture`, that is auto linked to the current heading.
+
+## Remove statistics cookies from link descriptions
+
+If you don't like the statistics cookies (dates, priorities, `[1/4]`, etc.) from headings in your link descriptions, [novoid](https://github.com/novoid) came up with this to strip them out. [see issue #25 for more details](https://github.com/toshism/org-super-links/issues/25)
+
+```
+  (defun my-org-super-links-filter-description (link desc)
+      ;; replace double bracket links with their description
+      (replace-regexp-in-string org-link-bracket-re "\\2"
+          ;; removes: <2020-08-04 Tue>--<2020-08-04 Tue 23:37>  (2nd time/date-stamp is optional; including inactive variants)
+          (replace-regexp-in-string org-element--timestamp-regexp ""
+                ;; removes priority indicators such as [#A]
+  	      (replace-regexp-in-string org-priority-regexp ""
+                    ;; removes staistic cookies with absolute numbers such as [2/5]
+         	          (replace-regexp-in-string " ?\\[[0-9]+/[0-9]\\]" "" 
+                            ;; removes staistic cookies with percentages such as [33%]
+           	          (replace-regexp-in-string " ?\\[[0-9]+%\\]" "" desc)
+  			      ))))
+  )
+
+(setq sl-default-description-formatter 'my-org-super-links-filter-description)
+```
