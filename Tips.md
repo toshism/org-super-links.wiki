@@ -1,1 +1,37 @@
 A collection of tips and handy functions. Feel free to add.
+
+# Useful functions
+
+## Link to last capture
+
+If you use org-capture it can be handy sometimes to link to the last thing you captured. This function will do that.
+```
+(defun sl-related-to-last-capture ()
+  (interactive)
+  (sl--insert-link org-capture-last-stored-marker))
+```
+I use it a lot when I'm capturing a stream of things. In this case I normally use it from within the next capture template. 
+
+Typical usage example is when I'm working on something and capturing a lot of notes about it. I will call `org-capture` to create a note, back to what I was working on. Call `org-capture` again for a new note related to the last. This time I'll call `sl-related-to-last-capture` from inside the new capture to link it to the previous. With this process I end up with a chain of related notes so that I can later follow my previous train of thought a bit and have a lot more context to the individual notes.
+
+## Create a new target and auto link to it
+
+Use case: you are on a heading and want to create a new heading and link to it.
+
+I use this similar to the way I use `Link to last capture` only when the "work" I'm doing is actually in an org file, maybe I'm writing about some subject or documenting something, whatever. Basically anytime I want to create a new note related to the heading I'm currently on.
+
+```
+(defun sl-create-new-target ()
+  (interactive)
+  (add-hook 'org-capture-after-finalize-hook 'sl-related-to-last-capture)
+  (org-capture))
+
+(defun sl-related-to-last-capture ()
+  (interactive)
+  (sl--insert-link org-capture-last-stored-marker)
+  (remove-hook 'org-capture-after-finalize-hook 'sl-related-to-last-capture))
+
+```
+`sl-create-new-target` simply adds a hook to `org-capture-after-finalize-hook` that calls `sl-related-to-last-capture` and then calls `org-capture`. `sl-related-to-last-capture` is the same as in `Link to last capture` only it's modified to remove the `org-capture-after-finalize-hook` after it's called. It's a little hacky, but it works well.
+
+The end effect is a newly created heading, through `org-capture`, that is auto linked to the current heading.
