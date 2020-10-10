@@ -1,4 +1,15 @@
-A collection of tips and handy functions. Feel free to add.
+Org-super-links is quite flexible and there have been a lot of good questions and tips come up. This just a bit of a dumping ground to accumulate those somewhere.
+
+## Use ids
+Links are fragile without them.
+
+### org-id
+you can use org-id to automatically generate an id if one doesn't exist when linking headings. org-id is included in org-mode. Add this somewhere in your config.
+```
+(require 'org-id)
+(setq org-id-link-to-org-use-id 'create-if-interactive-and-no-custom-id)
+```
+
 
 # Useful functions
 
