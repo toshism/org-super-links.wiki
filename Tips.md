@@ -19,7 +19,7 @@ If you use `org-capture` it can be handy sometimes to link to the last thing you
 ```
 (defun sl-related-to-last-capture ()
   (interactive)
-  (sl--insert-link org-capture-last-stored-marker))
+  (org-super-links--insert-link org-capture-last-stored-marker))
 ```
 I use it a lot when I'm capturing a stream of things. In this case I normally use it from within the next capture template. 
 
@@ -32,18 +32,18 @@ Use case: you are on a heading and want to create a new heading and link to it.
 I use this similar to the way I use `Link to last capture` only when the "work" I'm doing is actually in an org file, maybe I'm writing about some subject or documenting something, whatever. Basically anytime I want to create a new note related to the heading I'm currently on.
 
 ```
-(defun sl-create-new-target ()
+(defun org-super-links-create-new-target ()
   (interactive)
-  (add-hook 'org-capture-after-finalize-hook 'sl-related-to-last-capture)
+  (add-hook 'org-capture-after-finalize-hook 'org-super-links-related-to-last-capture)
   (org-capture))
 
-(defun sl-related-to-last-capture ()
+(defun org-super-links-related-to-last-capture ()
   (interactive)
-  (sl--insert-link org-capture-last-stored-marker)
-  (remove-hook 'org-capture-after-finalize-hook 'sl-related-to-last-capture))
+  (org-super-links--insert-link org-capture-last-stored-marker)
+  (remove-hook 'org-capture-after-finalize-hook 'org-super-links-related-to-last-capture))
 
 ```
-`sl-create-new-target` simply adds a hook to `org-capture-after-finalize-hook` that calls `sl-related-to-last-capture` and then calls `org-capture`. `sl-related-to-last-capture` is the same as in `Link to last capture` only it's modified to remove the `org-capture-after-finalize-hook` after it's called. It's a little hacky, but it works well.
+`org-super-links-create-new-target` simply adds a hook to `org-capture-after-finalize-hook` that calls `org-super-links-related-to-last-capture` and then calls `org-capture`. `org-super-links-related-to-last-capture` is the same as in `Link to last capture` only it's modified to remove the `org-capture-after-finalize-hook` after it's called. It's a little hacky, but it works well.
 
 The end effect is a newly created heading, through `org-capture`, that is auto linked to the current heading.
 
@@ -66,5 +66,5 @@ If you don't like the statistics cookies (dates, priorities, `[1/4]`, etc.) from
   			      ))))
   )
 
-(setq sl-default-description-formatter 'my-org-super-links-filter-description)
+(setq org-super-links-default-description-formatter 'my-org-super-links-filter-description)
 ```
