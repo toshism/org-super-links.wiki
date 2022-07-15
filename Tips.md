@@ -17,7 +17,7 @@ you can use org-id to automatically generate an id if one doesn't exist when lin
 
 If you use `org-capture` it can be handy sometimes to link to the last thing you captured. This function will do that.
 ```
-(defun sl-related-to-last-capture ()
+(defun org-super-links-related-to-last-capture ()
   (interactive)
   (org-super-links--insert-link org-capture-last-stored-marker))
 ```
